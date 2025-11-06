@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supply Chain Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <span>⚡</span>
+                <span>SCM System</span>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-view="dashboard">📊 Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-view="network">🌐 Network Visualization</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-view="routes">🛣️ Route Optimization</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-view="hierarchy">🌳 Supplier Hierarchy</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-view="logistics">📦 Logistics Management</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-view="analytics">📈 Analytics &amp; Reporting</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-view="manage">✏️ Add/Edit Network</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <div id="dashboard" class="view active">
+                <div class="page-header">
+                    <h1 class="page-title">Supply Chain Dashboard</h1>
+                    <p class="page-description">Overview of your supply chain network performance and metrics</p>
+                </div>
+
+                <div class="metrics-grid" id="dashboardMetrics"></div>
+
+                <div class="card">
+                    <h2 class="card-title">Network Overview</h2>
+                    <div id="networkSummary"></div>
+                </div>
+            </div>
+
+            <!-- Network Visualization View -->
+            <div id="network" class="view">
+                <div class="page-header">
+                    <h1 class="page-title">Network Visualization</h1>
+                    <p class="page-description">Interactive graph showing supply chain entities and relationships</p>
+                </div>
+
+                <div class="card">
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #4ade80;"></div>
+                            <span>Supplier</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #60a5fa;"></div>
+                            <span>Manufacturer</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #fb923c;"></div>
+                            <span>Distributor</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #f87171;"></div>
+                            <span>Retailer</span>
+                        </div>
+                    </div>
+                    <div class="network-container">
+                        <canvas id="networkCanvas" width="900" height="600"></canvas>
+                    </div>
+                    <div id="nodeInfo" style="margin-top: 16px; padding: 12px; background-color: var(--color-background); border-radius: 8px; min-height: 60px;">
+                        <em style="color: var(--color-text-secondary); font-size: 13px;">Hover over nodes to see details</em>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Route Optimization View -->
+            <div id="routes" class="view">
+                <div class="page-header">
+                    <h1 class="page-title">Route Optimization</h1>
+                    <p class="page-description">Find the optimal path between supply chain entities using Dijkstra's algorithm</p>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Find Optimal Route</h2>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label for="routeOrigin">Origin:</label>
+                            <select id="routeOrigin"></select>
+                        </div>
+                        <div class="control-group">
+                            <label for="routeDestination">Destination:</label>
+                            <select id="routeDestination"></select>
+                        </div>
+                        <div class="control-group" style="justify-content: flex-end;">
+                            <label>&nbsp;</label>
+                            <button onclick="findOptimalRoute()">Find Route</button>
+                        </div>
+                    </div>
+                    <div id="routeResult"></div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Route Visualization</h2>
+                    <div class="network-container">
+                        <canvas id="routeCanvas" width="900" height="500"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hierarchy View -->
+            <div id="hierarchy" class="view">
+                <div class="page-header">
+                    <h1 class="page-title">Supplier Hierarchy</h1>
+                    <p class="page-description">Multi-tier hierarchical view of supply chain relationships</p>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Tree Traversal</h2>
+                    <div class="controls">
+                        <button onclick="performDFS()">Depth-First Search (DFS)</button>
+                        <button onclick="performBFS()">Breadth-First Search (BFS)</button>
+                    </div>
+                    <div id="traversalOutput"></div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Hierarchical Tree Structure</h2>
+                    <div class="tree-container" id="hierarchyTree"></div>
+                </div>
+            </div>
+
+            <!-- Logistics Management View -->
+            <div id="logistics" class="view">
+                <div class="page-header">
+                    <h1 class="page-title">Logistics Management</h1>
+                    <p class="page-description">Monitor shipments and delivery status across the network</p>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Active Shipments</h2>
+                    <table class="table" id="shipmentsTable"></table>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Capacity Utilization</h2>
+                    <table class="table" id="capacityTable"></table>
+                </div>
+            </div>
+
+            <!-- Analytics View -->
+            <div id="analytics" class="view">
+                <div class="page-header">
+                    <h1 class="page-title">Analytics &amp; Reporting</h1>
+                    <p class="page-description">Performance metrics and insights</p>
+                </div>
+
+                <div class="metrics-grid" id="analyticsMetrics"></div>
+
+                <div class="card">
+                    <h2 class="card-title">Performance Analysis</h2>
+                    <div id="performanceDetails"></div>
+                </div>
+            </div>
+
+            <!-- Manage Network View -->
+            <div id="manage" class="view">
+                <div class="page-header">
+                    <h1 class="page-title">Add/Edit Network</h1>
+                    <p class="page-description">Modify supply chain nodes and connections</p>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Add New Node</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nodeId">Node ID:</label>
+                            <input type="text" id="nodeId" placeholder="e.g., S4">
+                        </div>
+                        <div class="form-group">
+                            <label for="nodeName">Name:</label>
+                            <input type="text" id="nodeName" placeholder="e.g., Supplier D">
+                        </div>
+                        <div class="form-group">
+                            <label for="nodeType">Type:</label>
+                            <select id="nodeType">
+                                <option value="Supplier">Supplier</option>
+                                <option value="Manufacturer">Manufacturer</option>
+                                <option value="Distributor">Distributor</option>
+                                <option value="Retailer">Retailer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="nodeLocation">Location:</label>
+                            <input type="text" id="nodeLocation" placeholder="e.g., Kolkata">
+                        </div>
+                        <div class="form-group">
+                            <label for="nodeCapacity">Capacity:</label>
+                            <input type="number" id="nodeCapacity" placeholder="e.g., 5000">
+                        </div>
+                    </div>
+                    <button onclick="addNode()">Add Node</button>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Add New Edge</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="edgeFrom">From:</label>
+                            <select id="edgeFrom"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edgeTo">To:</label>
+                            <select id="edgeTo"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edgeCost">Cost (Rs):</label>
+                            <input type="number" id="edgeCost" placeholder="e.g., 150">
+                        </div>
+                        <div class="form-group">
+                            <label for="edgeTime">Delivery Time (days):</label>
+                            <input type="number" id="edgeTime" placeholder="e.g., 5">
+                        </div>
+                        <div class="form-group">
+                            <label for="edgeQuantity">Quantity:</label>
+                            <input type="number" id="edgeQuantity" placeholder="e.g., 1000">
+                        </div>
+                    </div>
+                    <button onclick="addEdge()">Add Edge</button>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Current Network</h2>
+                    <div id="currentNetwork"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
